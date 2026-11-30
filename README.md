@@ -29,3 +29,4 @@ A modern, responsive React + Vite + Tailwind CSS + Three.js 3D website frontend 
 ## Customize Your Business Details
 
 Open `src/config/businessConfig.js` and replace the placeholder values (`[Your Business Name]`, `[+91 XXXXX XXXXX]`, `whatsappRaw`, `[Your City & Nearby Areas]`, etc.) with your real business details.
+"# jcb-earthmovers-frontend" 
