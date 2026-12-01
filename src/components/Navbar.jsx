@@ -5,6 +5,7 @@ import { businessConfig } from '../config/businessConfig';
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Fleet', href: '#fleet' },
+  { label: 'Clients', href: '#clients' },
   { label: 'Process', href: '#process' },
   { label: 'Get Estimate', href: '#booking' },
   { label: 'Contact', href: '#contact' },
@@ -27,13 +28,13 @@ export default function Navbar() {
               {businessConfig.shortBrand}
             </span>
             <span className="block text-[11px] font-medium text-slate-400">
-              {businessConfig.businessName}
+              {businessConfig.serviceSubtitle}
             </span>
           </div>
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -66,7 +67,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2 text-slate-200 md:hidden"
+          className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2 text-slate-200 lg:hidden"
           aria-label="Toggle Navigation Menu"
         >
           {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -75,7 +76,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="border-t border-white/10 bg-asphalt-900 px-4 pb-5 pt-3 md:hidden">
+        <div className="border-t border-white/10 bg-asphalt-900 px-4 pb-5 pt-3 lg:hidden">
           <nav className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => (
               <a

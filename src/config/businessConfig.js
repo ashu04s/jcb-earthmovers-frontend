@@ -3,91 +3,176 @@
  * All components across the website read from this file automatically.
  */
 export const businessConfig = {
-  businessName: 'Raja Kumar',
-  shortBrand: 'RAJA KUMAR JCB',
-  tagline: 'Basement Excavation, Soil Lifting & Complete Earthmoving Solutions',
+  businessName: 'Raj Enterprise',
+  ownerName: 'Raja Kumar',
+  shortBrand: 'RAJ ENTERPRISE',
+  serviceSubtitle: 'JCB – Hywa & Heavy Equipment Services',
+  slogan: 'Build Better... Dig Deeper... Together...',
+  closingSlogan: "Let's Build a Stronger Tomorrow...",
+  tagline:
+    'Your Trusted Partner for Excavation, Earth Moving, Hywa & All Types of Construction Work',
+  footerPromise: 'Choose Raj Enterprise — For Reliable, Efficient & Affordable Services',
+  pillars: ['Reliable', 'Efficient', 'On Time'],
   phoneDisplay: '+91 98702 80403',
   phoneRaw: '919870280403',
+  secondaryPhoneDisplay: '+91 92058 00403',
+  secondaryPhoneRaw: '919205800403',
   whatsappRaw: '919870280403',
-  email: '',
-  serviceArea: 'Greater Noida & Nearby Areas',
+  email: '2001raja.yadavji@gmail.com',
+  serviceArea: 'Greater Noida & Surrounding Area',
   officeAddress: 'X-797, Jalvayu Vihar, P4, Greater Noida',
   workingHours: 'Mon - Sun: 6:00 AM - 9:00 PM (Emergency Site Support Available)',
 };
 
+export const serviceModes = [
+  'JCB Monthly Service',
+  'Hours Basis Service',
+  'Hywa Services',
+  'Excavator Services',
+  'Excavation Work',
+  'Earth Moving',
+  'Site Development',
+  'All Types of Construction Work',
+];
+
 export const servicesData = [
   {
+    id: 'jcb-services',
+    title: 'JCB Monthly & Hours Basis Service',
+    localTag: 'Monthly / Hourly JCB',
+    description:
+      'Flexible JCB backhoe loader deployment on monthly contract or hours basis for residential plots, commercial sites, and infrastructure projects.',
+    highlights: ['JCB monthly contract rates', 'Transparent hours basis billing', 'Skilled & experienced operator'],
+  },
+  {
     id: 'basement-excavation',
-    title: 'Basement Excavation',
+    title: 'Excavation & Basement Work',
     localTag: 'Basement Khodna',
     description:
-      'Precision deep excavation for residential, commercial, and parking basements with clean wall cutting and proper slope safety.',
-    highlights: ['Measured depth marking', 'Safe edge cutting', 'Hourly or full contract'],
+      'Precision deep excavation for residential, commercial, and parking basements along with footing pits, sewer lines, and foundation trenching.',
+    highlights: ['Measured depth & safe edge cutting', 'Foundation & pipeline trenches', 'Hourly, monthly or full contract'],
   },
   {
-    id: 'soil-lifting',
-    title: 'Soil Lifting & Loading',
-    localTag: 'Mitti Uthana & Loading',
+    id: 'hywa-soil-lifting',
+    title: 'Hywa & Earth Moving Services',
+    localTag: 'Hywa & Mitti Uthana',
     description:
-      'Fast mitti uthana, tractor-trolley / dumper loading, and bulk earth shifting to keep your construction site clean and on schedule.',
-    highlights: ['High-speed bucket loading', 'Dumper & trolley support', 'Bulk soil shifting'],
+      'High-capacity Hywa tipper trucks and tractor-trolley support for rapid soil lifting, bulk earth moving, dumper loading, and malba shifting.',
+    highlights: ['Heavy-duty Tata Hywa fleet', 'Fast bucket loading & shifting', 'Clean malba & debris disposal'],
   },
   {
-    id: 'plot-leveling',
-    title: 'Plot Leveling & Clearing',
-    localTag: 'Zameen Samtal Karna',
+    id: 'excavator-services',
+    title: 'Heavy Excavator Services',
+    localTag: 'Poclain / Crawler Excavator',
     description:
-      'Complete land grading, uneven plot leveling, bush clearing, and soil compaction prep before boundary wall or construction starts.',
-    highlights: ['Smooth grading finish', 'Tree & root removal', 'Ready-to-build surface'],
+      'High-power hydraulic crawler excavators for deep basements, hard soil cutting, bulk earthwork, and continuous large-scale site output.',
+    highlights: ['Deep digging & heavy reach', 'Hard soil & bulk earthwork', 'Well-maintained machines'],
   },
   {
-    id: 'foundation-trenching',
-    title: 'Foundation & Trench Digging',
-    localTag: 'Neev & Nali Khudai',
+    id: 'site-development',
+    title: 'Site Development & Plot Leveling',
+    localTag: 'Zameen Samtal & Site Prep',
     description:
-      'Accurate footing pits, column foundations, sewer lines, water pipelines, and underground cable trench excavation.',
-    highlights: ['Clean narrow trenches', 'Minimal soil wastage', 'Exact layout alignment'],
+      'End-to-end site development, land grading, uneven plot leveling, bush clearing, and compaction prep for builders and colonies.',
+    highlights: ['Smooth grading finish', 'Drainage & sub-base prep', 'Ready-to-build site handover'],
   },
   {
-    id: 'debris-removal',
-    title: 'Malba & Debris Shifting',
-    localTag: 'Malba Hataana',
+    id: 'construction-work',
+    title: 'All Types of Construction Work',
+    localTag: 'Complete Construction Support',
     description:
-      'Quick clearing and loading of construction waste, demolished concrete, broken bricks, and site scrap.',
-    highlights: ['Heavy-duty loader bucket', 'Fast site clearance', 'Safe loading workflow'],
-  },
-  {
-    id: 'road-site-prep',
-    title: 'Road & Site Preparation',
-    localTag: 'Site & Road Work',
-    description:
-      'Sub-base preparation, rural/colony road cutting, material spreading, and heavy earthmoving support for contractors.',
-    highlights: ['Sub-base spreading', 'Drainage channel cutting', 'Reliable operator support'],
+      'Reliable heavy equipment and earthwork partnership for builders, colonizers, road preparation, and multi-stage construction projects.',
+    highlights: ['Road cutting & material spreading', 'Dedicated builder site support', 'Safe & professional execution'],
   },
 ];
 
 export const fleetData = [
   {
     name: 'JCB 3DX Backhoe Loader',
-    role: 'All-Rounder Excavation & Loading',
+    role: 'JCB Monthly & Hours Basis Work',
     idealFor: ['Basement digging', 'Mitti loading', 'Trenching & leveling'],
     description:
-      'Versatile front loader bucket and rear backhoe arm ideal for city plots, narrow lanes, and multi-purpose site work.',
+      'Versatile front loader bucket and rear backhoe arm ideal for city plots, narrow lanes, and multi-purpose site work on monthly or hourly basis.',
   },
   {
     name: 'Heavy Hydraulic Excavator',
-    role: 'Deep & Large-Scale Excavation',
-    idealFor: ['Deep basements', 'Hard soil & rock', 'Bulk earthmoving'],
+    role: 'Deep Excavation & Bulk Earth Moving',
+    idealFor: ['Deep basements', 'Hard soil & rock', 'Site development'],
     description:
-      'High-power digging reach for big residential complexes, commercial basements, and continuous heavy-duty output.',
+      'High-power crawler excavator built for big residential complexes, commercial basements, and continuous heavy-duty excavation output.',
   },
   {
-    name: 'Dumper & Tractor-Trolley Fleet',
-    role: 'Soil & Malba Shifting Support',
-    idealFor: ['Soil disposal', 'Mitti supply', 'Malba transport'],
+    name: 'Hywa Tipper & Tractor-Trolley Fleet',
+    role: 'Hywa Services & Material Shifting',
+    idealFor: ['Bulk soil shifting', 'Mitti supply', 'Malba & debris transport'],
     description:
-      'Coordinated tipping vehicles paired with JCB loading so excavation never pauses due to soil pile-up on site.',
+      'Coordinated Tata Hywa tippers and tractor-trolleys paired with JCB & excavator loading so excavation never pauses due to soil pile-up on site.',
   },
+];
+
+export const whyChooseUsData = [
+  {
+    title: 'Skilled & Experienced Team',
+    description: 'Trained operators and site coordinators who deliver clean, accurate work.',
+  },
+  {
+    title: 'On-Time Service & Timely Delivery',
+    description: 'Punctual machine dispatch and disciplined timelines that keep projects moving.',
+  },
+  {
+    title: 'Well-Maintained Machines',
+    description: 'Regularly serviced JCBs, Hywas, and excavators for zero unexpected downtime.',
+  },
+  {
+    title: 'Competitive & Affordable Rates',
+    description: 'Honest monthly, hourly, and contract pricing with zero hidden charges.',
+  },
+  {
+    title: 'Safety First & Professional Work',
+    description: 'Strict site safety practices around foundations, utilities, and active crews.',
+  },
+  {
+    title: 'Long-Term Partnership',
+    description: 'Trusted by 20+ leading real estate developers and builders across Greater Noida.',
+  },
+];
+
+export const featuredClients = [
+  { name: 'Panjetani Buildwell Pvt. Ltd. (PBPL)', badge: 'NEW' },
+  { name: 'Legacy Industries Pvt Ltd', badge: 'Partner' },
+];
+
+export const esteemedClients = [
+  'Godrej',
+  'ACE (Action Construction Equipment)',
+  'MIGSUN',
+  'ATS',
+  'KCC Builders & Colonizers',
+  'DLF',
+  'TATA Housing',
+  'Mahindra Lifespaces',
+  'SOBHA',
+  'Omaxe',
+  'IREO',
+  'Supertech',
+  'UNITECH',
+  'PARSVNATH Developers',
+  'Hiranandani Communities',
+  'BHUTANI Infra',
+  'JAYPEE Group',
+  'KW Group',
+  'GAUR Sons',
+  'Raheja Developers',
+  'PANCHSHEEL',
+  'LOGIX Group',
+  'ABC Constructions',
+  'SCG Group',
+  'DEVIKA Group',
+  'M3M',
+  'ANSAL API',
+  'BPTP',
+  'SPAZE',
+  'SIGNATURE GLOBAL',
 ];
 
 export const processSteps = [
@@ -95,24 +180,24 @@ export const processSteps = [
     step: '01',
     title: 'Call or WhatsApp Requirement',
     description:
-      'Share your site location, work type (basement, mitti uthana, leveling), and preferred schedule.',
+      'Share your site location in Greater Noida or nearby, work type (JCB, Hywa, excavator, basement), and schedule.',
   },
   {
     step: '02',
     title: 'Clear Rate & Work Estimate',
     description:
-      'Choose transparent hourly, daily shift, or lump-sum contract pricing with no hidden charges.',
+      'Choose transparent hours basis, monthly JCB service, Hywa trip, or lump-sum contract pricing with no hidden charges.',
   },
   {
     step: '03',
     title: 'On-Time Machine Dispatch',
     description:
-      'Well-maintained JCB machine arrives at your site with an experienced operator ready to work.',
+      'Well-maintained JCB, Hywa, or excavator arrives at your site with an experienced operator ready to work.',
   },
   {
     step: '04',
-    title: 'Clean Execution & Handover',
+    title: 'Safe Execution & Handover',
     description:
-      'Accurate excavation, proper loading/shifting, and tidy site completion on time.',
+      'Accurate excavation, proper loading/shifting, and tidy site completion delivered on time.',
   },
 ];

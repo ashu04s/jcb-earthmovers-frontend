@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ServicesSection from './components/ServicesSection';
 import FleetSection from './components/FleetSection';
+import ClientsSection from './components/ClientsSection';
 import ProcessSection from './components/ProcessSection';
 import BookingSection from './components/BookingSection';
 import Footer from './components/Footer';
@@ -59,6 +60,7 @@ export default function App() {
         <HeroSection />
         <ServicesSection onSelectService={setSelectedService} />
         <FleetSection onSelectService={setSelectedService} />
+        <ClientsSection />
         <ProcessSection />
         <BookingSection preselectedService={selectedService} />
       </main>

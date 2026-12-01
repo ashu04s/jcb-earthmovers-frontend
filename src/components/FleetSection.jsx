@@ -14,8 +14,9 @@ export default function FleetSection({ onSelectService }) {
             Well-Maintained Heavy Equipment
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Right machine selection saves fuel, time, and cost on site. We match equipment to your
-            plot access, excavation depth, and soil shifting volume.
+            Right machine selection saves fuel, time, and cost on site. We match JCBs, heavy
+            excavators, Hywa tippers, and tractor-trolleys to your plot access, excavation depth,
+            and shifting volume.
           </p>
         </div>
 

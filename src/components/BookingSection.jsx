@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { MessageCircle, Copy, Check, PhoneCall, MapPin, Clock } from 'lucide-react';
-import { businessConfig, servicesData } from '../config/businessConfig';
+import { MessageCircle, Copy, Check, PhoneCall, Mail, MapPin, Clock } from 'lucide-react';
+import { businessConfig, servicesData, fleetData } from '../config/businessConfig';
 
-const BILLING_MODES = ['Hourly Rate', 'Full Day Shift', 'Contract / Lump-Sum', 'Per Trolley / Dumper'];
+const BILLING_MODES = [
+  'Hours Basis Service',
+  'JCB Monthly Service',
+  'Full Day Shift',
+  'Contract / Lump-Sum',
+  'Per Hywa / Trolley Trip',
+];
 
 export default function BookingSection({ preselectedService }) {
   const [form, setForm] = useState({
@@ -29,7 +35,7 @@ export default function BookingSection({ preselectedService }) {
   const buildInquiryMessage = () => {
     return [
       `Namaste ${businessConfig.businessName},`,
-      `Mujhe JCB / Earthmoving work ke liye quote chahiye:`,
+      `Mujhe JCB / Hywa / Earthmoving work ke liye quote chahiye:`,
       `- Service / Machine: ${form.service}`,
       `- Billing Preference: ${form.billingMode}`,
       `- Site Location: ${form.location || 'Will share on call'}`,
@@ -66,11 +72,11 @@ export default function BookingSection({ preselectedService }) {
               Instant Estimate
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
-              Book JCB For Your Site
+              Book JCB &amp; Hywa For Your Site
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
               Fill in your site requirement below and send it straight to our WhatsApp for a quick
-              rate confirmation and machine dispatch timing.
+              rate confirmation and on-time machine dispatch.
             </p>
 
             <div className="mt-8 space-y-4 rounded-2xl border border-white/10 bg-asphalt-900/90 p-6">
@@ -80,14 +86,41 @@ export default function BookingSection({ preselectedService }) {
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Direct Call / Booking Desk
                   </p>
-                  <a
-                    href={`tel:+${businessConfig.phoneRaw}`}
-                    className="mt-0.5 block text-lg font-bold text-white hover:text-jcb-400"
-                  >
-                    {businessConfig.phoneDisplay}
-                  </a>
+                  <div className="mt-1 flex flex-col gap-1">
+                    <a
+                      href={`tel:+${businessConfig.phoneRaw}`}
+                      className="text-lg font-bold text-white transition hover:text-jcb-400"
+                    >
+                      {businessConfig.phoneDisplay}
+                    </a>
+                    {businessConfig.secondaryPhoneDisplay && (
+                      <a
+                        href={`tel:+${businessConfig.secondaryPhoneRaw}`}
+                        className="text-base font-semibold text-slate-200 transition hover:text-jcb-400"
+                      >
+                        {businessConfig.secondaryPhoneDisplay}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
+
+              {businessConfig.email && (
+                <div className="flex items-start gap-3 border-t border-white/10 pt-4">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-jcb-400" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      Email Inquiry
+                    </p>
+                    <a
+                      href={`mailto:${businessConfig.email}`}
+                      className="mt-0.5 block break-all text-sm font-medium text-slate-200 transition hover:text-jcb-400"
+                    >
+                      {businessConfig.email}
+                    </a>
+                  </div>
+                </div>
+              )}
 
               <div className="flex items-start gap-3 border-t border-white/10 pt-4">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-jcb-400" />
@@ -169,11 +202,11 @@ export default function BookingSection({ preselectedService }) {
                         {s.title} ({s.localTag})
                       </option>
                     ))}
-                    <option value="JCB 3DX Backhoe Loader">JCB 3DX Backhoe Loader</option>
-                    <option value="Heavy Hydraulic Excavator">Heavy Hydraulic Excavator</option>
-                    <option value="Dumper & Tractor-Trolley Fleet">
-                      Dumper &amp; Tractor-Trolley Support
-                    </option>
+                    {fleetData.map((m) => (
+                      <option key={m.name} value={m.name}>
+                        {m.name}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -206,7 +239,7 @@ export default function BookingSection({ preselectedService }) {
                   required
                   value={form.location}
                   onChange={handleChange}
-                  placeholder="Colony, Sector, Village or Landmark"
+                  placeholder="Colony, Sector, Village or Landmark in Greater Noida"
                   className="w-full rounded-xl border border-white/10 bg-asphalt-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-jcb-400"
                 />
               </div>
@@ -220,7 +253,7 @@ export default function BookingSection({ preselectedService }) {
                   rows={3}
                   value={form.workDetails}
                   onChange={handleChange}
-                  placeholder="E.g., 1000 sq.ft basement 10 ft deep, mitti shifting needed, preferred start date..."
+                  placeholder="E.g., 1000 sq.ft basement 10 ft deep, JCB monthly hire, Hywa soil shifting needed..."
                   className="w-full rounded-xl border border-white/10 bg-asphalt-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-jcb-400"
                 />
               </div>

@@ -1,23 +1,23 @@
 import React from 'react';
 import {
+  Clock,
   Layers,
   Truck,
+  HardHat,
   Maximize2,
-  GitCommitHorizontal,
-  Trash2,
-  Route,
+  Building2,
   CheckCircle2,
   ArrowUpRight,
 } from 'lucide-react';
-import { servicesData } from '../config/businessConfig';
+import { servicesData, serviceModes } from '../config/businessConfig';
 
 const SERVICE_ICONS = {
+  'jcb-services': Clock,
   'basement-excavation': Layers,
-  'soil-lifting': Truck,
-  'plot-leveling': Maximize2,
-  'foundation-trenching': GitCommitHorizontal,
-  'debris-removal': Trash2,
-  'road-site-prep': Route,
+  'hywa-soil-lifting': Truck,
+  'excavator-services': HardHat,
+  'site-development': Maximize2,
+  'construction-work': Building2,
 };
 
 export default function ServicesSection({ onSelectService }) {
@@ -30,16 +30,29 @@ export default function ServicesSection({ onSelectService }) {
               Our Core Work
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
-              Complete JCB &amp; Excavation Services
+              Complete JCB, Hywa &amp; Excavation Services
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-400 sm:text-base">
-            From tight residential basement cutting to bulk soil shifting and site clearing, every
-            job is handled with precision and clean execution.
+            From monthly and hours-basis JCB hire to Hywa shifting, heavy excavation, site
+            development, and all types of construction work.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Service Tags Strip from Promotional Banners */}
+        <div className="mt-7 flex flex-wrap gap-2.5">
+          {serviceModes.map((mode) => (
+            <span
+              key={mode}
+              className="inline-flex items-center gap-1.5 rounded-full border border-jcb-400/25 bg-jcb-400/10 px-3.5 py-1.5 text-xs font-semibold text-jcb-400"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+              {mode}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {servicesData.map((service) => {
             const Icon = SERVICE_ICONS[service.id] || Layers;
             return (

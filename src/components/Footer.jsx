@@ -16,11 +16,14 @@ export default function Footer() {
                 <p className="font-display text-xl font-extrabold uppercase tracking-wider text-white">
                   {businessConfig.shortBrand}
                 </p>
-                <p className="text-xs text-slate-400">{businessConfig.businessName}</p>
+                <p className="text-xs text-slate-400">{businessConfig.serviceSubtitle}</p>
               </div>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              {businessConfig.tagline}
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
+              {businessConfig.footerPromise}
+            </p>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-jcb-400">
+              {businessConfig.slogan}
             </p>
           </div>
 
@@ -31,12 +34,17 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-slate-400">
               <li>
                 <a href="#services" className="transition hover:text-jcb-400">
-                  Basement &amp; Earthmoving Services
+                  JCB, Hywa &amp; Excavation Services
                 </a>
               </li>
               <li>
                 <a href="#fleet" className="transition hover:text-jcb-400">
                   Equipment &amp; Machinery
+                </a>
+              </li>
+              <li>
+                <a href="#clients" className="transition hover:text-jcb-400">
+                  Our Esteemed Clients
                 </a>
               </li>
               <li>
@@ -59,19 +67,37 @@ export default function Footer() {
             <ul className="mt-3 space-y-2.5 text-sm text-slate-300">
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-jcb-400" />
-                <a href={`tel:+${businessConfig.phoneRaw}`} className="hover:text-jcb-400">
+                <a href={`tel:+${businessConfig.phoneRaw}`} className="transition hover:text-jcb-400">
                   {businessConfig.phoneDisplay}
                 </a>
               </li>
+              {businessConfig.secondaryPhoneDisplay && (
+                <li className="flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 shrink-0 text-jcb-400" />
+                  <a
+                    href={`tel:+${businessConfig.secondaryPhoneRaw}`}
+                    className="transition hover:text-jcb-400"
+                  >
+                    {businessConfig.secondaryPhoneDisplay}
+                  </a>
+                </li>
+              )}
               {businessConfig.email && (
                 <li className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-jcb-400" />
-                  <span>{businessConfig.email}</span>
+                  <a
+                    href={`mailto:${businessConfig.email}`}
+                    className="break-all transition hover:text-jcb-400"
+                  >
+                    {businessConfig.email}
+                  </a>
                 </li>
               )}
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-jcb-400" />
-                <span>{businessConfig.officeAddress}</span>
+                <span>
+                  {businessConfig.officeAddress} ({businessConfig.serviceArea})
+                </span>
               </li>
             </ul>
           </div>
@@ -81,7 +107,9 @@ export default function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {businessConfig.businessName}. All rights reserved.
           </p>
-          <p className="mt-2 sm:mt-0">Basement Excavation &bull; Soil Lifting &bull; Earthmoving</p>
+          <p className="mt-2 sm:mt-0">
+            {businessConfig.closingSlogan} &bull; JCB &bull; Hywa &bull; Excavator &bull; Earth Moving
+          </p>
         </div>
       </div>
     </footer>

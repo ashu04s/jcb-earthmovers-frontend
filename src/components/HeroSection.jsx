@@ -1,11 +1,11 @@
 import React from 'react';
-import { ArrowRight, MessageCircle, ShieldCheck, Clock, MapPin } from 'lucide-react';
+import { ArrowRight, MessageCircle, ShieldCheck, Clock, MapPin, Building2, CheckCircle2 } from 'lucide-react';
 import Excavator3DScene from './Excavator3DScene';
 import { businessConfig } from '../config/businessConfig';
 
 export default function HeroSection() {
   const quickWhatsappUrl = `https://wa.me/${businessConfig.whatsappRaw}?text=${encodeURIComponent(
-    'Namaste! Mujhe JCB / Earthmoving work ke liye inquiry karni hai.'
+    `Namaste ${businessConfig.businessName}! Mujhe JCB / Hywa / Earthmoving work ke liye inquiry karni hai.`
   )}`;
 
   return (
@@ -21,19 +21,39 @@ export default function HeroSection() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Copy Column */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-jcb-400/30 bg-jcb-400/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-jcb-400">
-              <MapPin className="h-3.5 w-3.5" />
-              Serving {businessConfig.serviceArea}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-jcb-400/30 bg-jcb-400/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-jcb-400">
+                <MapPin className="h-3.5 w-3.5" />
+                {businessConfig.serviceArea}
+              </div>
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">
+                {businessConfig.pillars.map((pillar, idx) => (
+                  <span key={pillar} className="inline-flex items-center gap-1">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-jcb-400" />
+                    {pillar}
+                    {idx < businessConfig.pillars.length - 1 && (
+                      <span className="ml-1 text-slate-600">&bull;</span>
+                    )}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <h1 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Heavy-Duty <span className="text-jcb-400">JCB &amp; Earthmoving</span> For Every Site
+            <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-jcb-400/90">
+              {businessConfig.slogan}
+            </p>
+
+            <h1 className="mt-2 font-display text-4xl font-extrabold uppercase leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <span className="text-jcb-400">{businessConfig.businessName}</span> — JCB, Hywa &amp;
+              Heavy Equipment Services
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Basement excavation (<span className="text-white font-medium">basement khodna</span>),
-              soil lifting &amp; dumper loading (<span className="text-white font-medium">mitti uthana</span>),
-              plot leveling, and complete site clearing with experienced operators and reliable machines.
+              {businessConfig.tagline}. Offering{' '}
+              <span className="font-medium text-white">JCB monthly &amp; hours basis service</span>,{' '}
+              <span className="font-medium text-white">Hywa &amp; excavator services</span>,
+              basement excavation (<span className="font-medium text-white">basement khodna</span>),
+              and site development.
             </p>
 
             {/* Primary CTAs */}
@@ -61,22 +81,22 @@ export default function HeroSection() {
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-jcb-400" />
                 <div>
-                  <p className="text-sm font-semibold text-white">Skilled Operators</p>
-                  <p className="text-xs text-slate-400">Safe &amp; accurate digging</p>
+                  <p className="text-sm font-semibold text-white">Skilled Team &amp; Safety</p>
+                  <p className="text-xs text-slate-400">Well-maintained machines</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-5 w-5 shrink-0 text-jcb-400" />
                 <div>
-                  <p className="text-sm font-semibold text-white">Flexible Billing</p>
-                  <p className="text-xs text-slate-400">Hourly, shift or contract</p>
+                  <p className="text-sm font-semibold text-white">Monthly &amp; Hours Basis</p>
+                  <p className="text-xs text-slate-400">Competitive, honest rates</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-jcb-400" />
+                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-jcb-400" />
                 <div>
-                  <p className="text-sm font-semibold text-white">Fast Site Dispatch</p>
-                  <p className="text-xs text-slate-400">Ready for urgent work</p>
+                  <p className="text-sm font-semibold text-white">20+ Leading Clients</p>
+                  <p className="text-xs text-slate-400">Godrej, DLF, ATS, Tata &amp; more</p>
                 </div>
               </div>
             </div>
